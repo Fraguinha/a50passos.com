@@ -1,0 +1,18 @@
+{{- range $name, $component := .Values.components }}
+{{- if gt (int $component.replicaCount) 1 }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "chart.labels" $ | nindent 4 }}
+    app.kubernetes.io/component: {{ $name }}
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "chart.name" $ }}
+      app.kubernetes.io/component: {{ $name }}
+{{- end }}
+{{- end }}

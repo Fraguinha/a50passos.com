@@ -1,0 +1,33 @@
+{{- if .Values.provision.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: provision
+  labels:
+    {{- include "chart.labels" . | nindent 4 }}
+    app.kubernetes.io/component: provision
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  backoffLimit: 2
+  activeDeadlineSeconds: 300
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ include "chart.name" . }}
+        app.kubernetes.io/instance: {{ .Release.Name }}
+        app.kubernetes.io/component: provision
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: provision
+          image: {{ .Values.components.backend.image }}
+          command: ["node", "scripts/provision.js"]
+          env:
+            {{- toYaml .Values.provision.env | nindent 12 }}
+          {{- with .Values.provision.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+{{- end }}

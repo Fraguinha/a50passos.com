@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 210 11% 15%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 210 11% 15%;
+        --primary: 211 100% 50%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 208 7% 46%;
+        --secondary-foreground: 0 0% 100%;
+        --muted: 210 17% 98%;
+        --muted-foreground: 208 7% 46%;
+        --accent: 210 16% 93%;
+        --accent-foreground: 210 11% 15%;
+        --destructive: 354 70% 54%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 210 14% 89%;
+        --input: 210 14% 83%;
+        --ring: 211 100% 50%;
+        --radius: 0.3rem;
+    }
+
+    html {
+        -webkit-text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        @apply bg-light font-sans text-base font-normal leading-normal text-body;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply mb-2 font-medium leading-[1.2];
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    h2 {
+        font-size: 2rem;
+    }
+
+    h3 {
+        font-size: 1.75rem;
+    }
+
+    h4 {
+        font-size: 1.5rem;
+    }
+
+    h5 {
+        font-size: 1.25rem;
+    }
+
+    h6 {
+        font-size: 1rem;
+    }
+
+    p, ul, ol {
+        @apply mb-4;
+    }
+
+    strong, b {
+        font-weight: bolder;
+    }
+
+    small {
+        font-size: 80%;
+    }
+
+    a {
+        @apply text-[#007bff] no-underline hover:text-[#0056b3] hover:underline;
+    }
+
+    hr {
+        @apply my-4 border-0 border-t border-black/10;
+    }
+
+    img, svg, video, canvas, audio, iframe, embed, object {
+        display: inline;
+    }
+
+    img {
+        vertical-align: middle;
+    }
+
+    svg {
+        overflow: hidden;
+        vertical-align: middle;
+    }
+
+    table {
+        border-collapse: collapse;
+    }
+
+    label {
+        display: inline-block;
+    }
+}
+
+@layer components {
+    .container {
+        @apply mx-auto w-full px-[15px] sm:max-w-[540px] md:max-w-[720px] lg:max-w-[960px] xl:max-w-[1140px];
+    }
+
+    .row {
+        @apply -mx-[15px] flex flex-wrap;
+    }
+
+    .col {
+        @apply relative w-full px-[15px];
+    }
+
+    .lead {
+        font-size: 1.25rem;
+        font-weight: 300;
+    }
+
+    .display-1 {
+        font-size: 6rem;
+        font-weight: 300;
+        line-height: 1.2;
+    }
+
+    .badge {
+        @apply inline-block whitespace-nowrap rounded-bs px-[.4em] py-[.25em] text-center align-baseline text-[75%] font-bold leading-none;
+    }
+
+    .link-style-light {
+        @apply text-teal hover:text-teal-dark hover:underline;
+    }
+
+    .form-control {
+        @apply block h-[calc(1.5em+.75rem+2px)] w-full rounded-bs border border-gray-400 bg-white px-3 py-1.5 text-base font-normal leading-normal text-gray-700 transition-[border-color,box-shadow] duration-150 placeholder:text-gray-600 focus:border-[#80bdff] focus:outline-none focus:shadow-[0_0_0_.2rem_rgba(0,123,255,.25)];
+    }
+
+    textarea.form-control {
+        @apply h-auto;
+    }
+
+    .embed-responsive {
+        @apply relative block w-full overflow-hidden p-0;
+    }
+
+    .embed-responsive > iframe {
+        @apply absolute inset-0 h-full w-full border-0;
+    }
+}

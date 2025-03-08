@@ -1,0 +1,125 @@
+components:
+  frontend:
+    image: fraguinha/a50passos-frontend:latest
+    port: 8080
+    replicaCount: 2
+    resources:
+      requests:
+        cpu: 5m
+        memory: 32Mi
+      limits:
+        memory: 128Mi
+  backend:
+    image: fraguinha/a50passos-backend:latest
+    port: 8080
+    replicaCount: 2
+    probePath: /healthz
+    env:
+      - name: PORT
+        value: "8080"
+      - name: NODE_ENV
+        value: production
+      - name: DATABASE_USERNAME
+        valueFrom:
+          secretKeyRef:
+            name: a50passos-database
+            key: username
+      - name: DATABASE_PASSWORD
+        valueFrom:
+          secretKeyRef:
+            name: a50passos-database
+            key: password
+      - name: DATABASE
+        value: postgresql://$(DATABASE_USERNAME):$(DATABASE_PASSWORD)@postgres-rw.cnpg-system.svc.cluster.local:5432/a50passos
+      - name: SECRET
+        valueFrom:
+          secretKeyRef:
+            name: a50passos-secrets
+            key: SECRET
+      - name: S3_ENDPOINT
+        valueFrom:
+          secretKeyRef:
+            name: a50passos-s3
+            key: S3_ENDPOINT
+      - name: S3_ACCESS_KEY
+        valueFrom:
+          secretKeyRef:
+            name: a50passos-s3
+            key: S3_ACCESS_KEY
+      - name: S3_SECRET_KEY
+        valueFrom:
+          secretKeyRef:
+            name: a50passos-s3
+            key: S3_SECRET_KEY
+      - name: S3_BUCKET
+        valueFrom:
+          secretKeyRef:
+            name: a50passos-s3
+            key: S3_BUCKET
+      - name: S3_REGION
+        valueFrom:
+          secretKeyRef:
+            name: a50passos-s3
+            key: S3_REGION
+    resources:
+      requests:
+        cpu: 5m
+        memory: 64Mi
+      limits:
+        memory: 256Mi
+provision:
+  enabled: true
+  image: python:3.14-alpine
+  env:
+    - name: S3_ENDPOINT
+      valueFrom:
+        secretKeyRef:
+          name: a50passos-s3
+          key: S3_ENDPOINT
+    - name: S3_REGION
+      valueFrom:
+        secretKeyRef:
+          name: a50passos-s3
+          key: S3_REGION
+    - name: S3_ACCESS_KEY
+      valueFrom:
+        secretKeyRef:
+          name: a50passos-s3
+          key: S3_ACCESS_KEY
+    - name: S3_SECRET_KEY
+      valueFrom:
+        secretKeyRef:
+          name: a50passos-s3
+          key: S3_SECRET_KEY
+    - name: S3_BUCKET
+      valueFrom:
+        secretKeyRef:
+          name: a50passos-s3
+          key: S3_BUCKET
+  resources:
+    requests:
+      cpu: 5m
+      memory: 32Mi
+    limits:
+      memory: 96Mi
+
+ingress:
+  className: traefik
+  clusterIssuer: letsencrypt
+  hosts:
+    - a50passos.com
+    - www.a50passos.com
+    - a50passos.pt
+    - www.a50passos.pt
+  paths:
+    - path: /api
+      pathType: Prefix
+      component: backend
+    - path: /house
+      pathType: Prefix
+      component: backend
+    - path: /
+      pathType: Prefix
+      component: frontend
+  tls:
+    secretName: a50passos-tls-secret

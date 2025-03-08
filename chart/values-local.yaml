@@ -1,0 +1,68 @@
+components:
+  frontend:
+    image: k3d-a50passos-registry:10000/fraguinha/a50passos-frontend:latest
+    port: 8080
+    replicaCount: 1
+  backend:
+    image: k3d-a50passos-registry:10000/fraguinha/a50passos-backend:latest
+    port: 8080
+    replicaCount: 1
+    probePath: /healthz
+    env:
+      - name: PORT
+        value: "8080"
+      - name: NODE_ENV
+        value: development
+      - name: DATABASE
+        valueFrom:
+          secretKeyRef:
+            name: a50passos-secrets
+            key: DATABASE
+      - name: SECRET
+        valueFrom:
+          secretKeyRef:
+            name: a50passos-secrets
+            key: SECRET
+      - name: S3_ENDPOINT
+        valueFrom:
+          secretKeyRef:
+            name: a50passos-s3
+            key: S3_ENDPOINT
+      - name: S3_ACCESS_KEY
+        valueFrom:
+          secretKeyRef:
+            name: a50passos-s3
+            key: S3_ACCESS_KEY
+      - name: S3_SECRET_KEY
+        valueFrom:
+          secretKeyRef:
+            name: a50passos-s3
+            key: S3_SECRET_KEY
+      - name: S3_BUCKET
+        valueFrom:
+          secretKeyRef:
+            name: a50passos-s3
+            key: S3_BUCKET
+      - name: S3_REGION
+        valueFrom:
+          secretKeyRef:
+            name: a50passos-s3
+            key: S3_REGION
+provision:
+  enabled: false
+ingress:
+  className: traefik
+  clusterIssuer: ""
+  hosts:
+    - localhost
+  tls: null
+  paths:
+    - path: /api
+      pathType: Prefix
+      component: backend
+    - path: /house
+      pathType: Prefix
+      component: backend
+    - path: /
+      pathType: Prefix
+      component: frontend

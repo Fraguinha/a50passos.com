@@ -11,8 +11,7 @@ metadata:
     helm.sh/hook-weight: "-1"
     helm.sh/hook-delete-policy: before-hook-creation
 data:
-  provision.py: |
-    {{- .Files.Get "scripts/provision.py" | nindent 4 }}
+{{ (.Files.Glob "files/provision/*").AsConfig | indent 2 }}
 ---
 apiVersion: batch/v1
 kind: Job

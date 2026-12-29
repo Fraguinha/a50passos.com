@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 210 11% 15%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 210 11% 15%;
+        --primary: 213 46% 20%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 210 16% 93%;
+        --secondary-foreground: 213 46% 20%;
+        --muted: 210 17% 98%;
+        --muted-foreground: 210 9% 31%;
+        --accent: 180 13% 93%;
+        --accent-foreground: 213 46% 20%;
+        --destructive: 354 70% 54%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 210 14% 89%;
+        --input: 210 14% 83%;
+        --ring: 181 65% 29%;
+        --radius: 0.75rem;
+    }
+
+    html {
+        -webkit-text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+        scroll-padding-top: 5rem;
+        @apply bg-navy-dark;
+    }
+
+    body {
+        @apply bg-navy-dark font-sans text-base font-normal leading-relaxed text-body antialiased;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply mb-2 font-bold leading-tight tracking-tight text-navy;
+        text-wrap: balance;
+    }
+
+    h1 {
+        @apply text-[2rem] md:text-[2.5rem];
+    }
+
+    h2 {
+        @apply text-[1.625rem] md:text-[2rem];
+    }
+
+    h3 {
+        @apply text-[1.25rem] md:text-[1.375rem];
+    }
+
+    h4 {
+        @apply text-[1.125rem];
+    }
+
+    h5, h6 {
+        @apply text-base;
+    }
+
+    p, ul, ol {
+        @apply mb-4;
+    }
+
+    strong, b {
+        font-weight: bolder;
+    }
+
+    small {
+        font-size: 80%;
+    }
+
+    a {
+        @apply text-teal underline-offset-4 no-underline hover:underline;
+    }
+
+    :focus-visible {
+        outline: 2px solid rgb(26 122 124);
+        outline-offset: 2px;
+    }
+
+    .on-dark :focus-visible {
+        outline-color: rgb(255 255 255);
+    }
+
+    hr {
+        @apply my-6 border-0 border-t border-black/10;
+    }
+
+    img, svg, video, canvas, audio, iframe, embed, object {
+        display: inline;
+    }
+
+    img {
+        vertical-align: middle;
+    }
+
+    svg {
+        overflow: hidden;
+        vertical-align: middle;
+    }
+
+    table {
+        border-collapse: collapse;
+    }
+
+    label {
+        display: inline-block;
+    }
+}
+
+@layer components {
+    .container {
+        @apply mx-auto w-full px-5 sm:max-w-[540px] md:max-w-[720px] lg:max-w-[960px] xl:max-w-[1140px];
+    }
+
+    .section {
+        @apply py-14 md:py-20;
+    }
+
+    .eyebrow {
+        @apply mb-2 text-xs font-bold uppercase tracking-[0.16em] text-teal;
+    }
+
+    .accent-bar {
+        @apply mt-3 block h-1 w-12 rounded-full bg-teal;
+    }
+
+    .badge {
+        @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold leading-none;
+    }
+
+    .form-control {
+        @apply block h-11 w-full rounded-md border border-gray-300 bg-white px-3.5 py-2 text-base font-normal leading-normal text-body shadow-soft transition-[border-color,box-shadow] duration-150 placeholder:text-gray-600 focus:border-teal focus:outline-none focus:ring-4 focus:ring-teal/25 disabled:bg-gray-200;
+    }
+
+    textarea.form-control {
+        @apply h-auto;
+    }
+}
